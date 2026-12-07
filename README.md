@@ -66,7 +66,7 @@ Auto is the default. After a test death, the log shows the value read, the floor
 
 ## Status
 
-Checked with clang against the alandtse/CommonLibF4 headers (latest commit as of 7 Nov 2026): no errors in the plugin's own sources. **Not yet compiled with MSVC or tested in game.** Expect small fixes on the first real build.
+Builds cleanly with MSVC on GitHub Actions (`windows-2022`, see `.github/workflows/build.yml`). Every push builds `BloodDebt.dll`; download it from the run's **Artifacts** section. **Not yet tested in game.**
 
 ## License
 
