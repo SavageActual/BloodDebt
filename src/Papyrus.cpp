@@ -1,5 +1,6 @@
 #include "Papyrus.h"
 
+#include "DeathHook.h"
 #include "Experience.h"
 #include "WeaponTransfer.h"
 
@@ -44,6 +45,38 @@ namespace BloodDebt::Papyrus
 		{
 			return XP::ResetXPToLevelFloor(ToMode(a_mode));
 		}
+
+		// --- v2 death interception ---
+
+		void SetDeathInterception(std::monostate, bool a_enabled)
+		{
+			DeathHook::SetEnabled(a_enabled);
+		}
+
+		bool IsDeathInterceptionOn(std::monostate)
+		{
+			return DeathHook::IsEnabled();
+		}
+
+		bool IsDeathPending(std::monostate)
+		{
+			return DeathHook::IsPending();
+		}
+
+		void SetDeathSequenceTimeout(std::monostate, float a_seconds)
+		{
+			DeathHook::SetTimeout(a_seconds);
+		}
+
+		void EndDeathSequence(std::monostate)
+		{
+			DeathHook::EndDeathSequence();
+		}
+
+		void KillPlayer(std::monostate, RE::Actor* a_killer)
+		{
+			DeathHook::KillPlayer(a_killer);
+		}
 	}
 
 	bool F4SEAPI Register(RE::BSScript::IVirtualMachine* a_vm)
@@ -58,6 +91,12 @@ namespace BloodDebt::Papyrus
 		a_vm->BindNativeMethod(kScript, "TransferWeaponAndAmmo"sv, TransferWeaponAndAmmo, false);
 		a_vm->BindNativeMethod(kScript, "GetXPIntoCurrentLevel"sv, GetXPIntoCurrentLevel, false);
 		a_vm->BindNativeMethod(kScript, "ResetXPToLevelFloor"sv, ResetXPToLevelFloor, false);
+		a_vm->BindNativeMethod(kScript, "SetDeathInterception"sv, SetDeathInterception, false);
+		a_vm->BindNativeMethod(kScript, "IsDeathInterceptionOn"sv, IsDeathInterceptionOn, true);
+		a_vm->BindNativeMethod(kScript, "IsDeathPending"sv, IsDeathPending, true);
+		a_vm->BindNativeMethod(kScript, "SetDeathSequenceTimeout"sv, SetDeathSequenceTimeout, true);
+		a_vm->BindNativeMethod(kScript, "EndDeathSequence"sv, EndDeathSequence, false);
+		a_vm->BindNativeMethod(kScript, "KillPlayer"sv, KillPlayer, false);
 
 		logger::info("Registered {} native functions (API v{})", kScript, kAPIVersion);
 		return true;

@@ -37,12 +37,12 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path out/Data/F4SE/Plugins, out/Data/Scripts/Source/User | Out-Null
           Get-ChildItem -Recurse build -Include BloodDebt.dll, BloodDebt.pdb | Copy-Item -Destination out/Data/F4SE/Plugins
-          Copy-Item Scripts/Source/User/BD_Native.psc out/Data/Scripts/Source/User/
+          Copy-Item Scripts/Source/User/*.psc out/Data/Scripts/Source/User/
           Get-ChildItem -Recurse out | Select-Object FullName, Length
 
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
-          name: BloodDebt-1.10.163
+          name: BloodDebt-${{ github.ref_name == 'main' && 'v1' || 'v2' }}-1.10.163
           path: out/
           if-no-files-found: error
